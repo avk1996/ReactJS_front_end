@@ -16,13 +16,16 @@ const Student = () => {
   }, []);
 
   const fetchStudents = async () => {
+    console.log(requestStudentsINFO);
     try {
       const response = await fetch(requestStudentsINFO, {
         method: "GET",
       });
       if (response.ok) {
-        console.log(JSON.stringify(response));
-        setStudents(response);
+        const studentText = await response.text();
+        const data = studentText ? JSON.parse(studentText) : [];
+        console.log(JSON.stringify(data));
+        setStudents(data);
       } else {
         toast.error("Unable to fetch students");
       }
@@ -58,11 +61,20 @@ const Student = () => {
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-100">
-              <tr>
-                <td colSpan="5" className="px-6 py-8 text-center text-gray-400">
-                  No students added yet.
-                </td>
-              </tr>
+              {students.map((student, i) => {
+                return (
+                  <tr key={student.roll}>
+                    <td>{i + 1}</td>
+                    <td>{student.firstName}</td>
+                    <td>{student.lastName}</td>
+                    <td>{student.standard}</td>
+                    <td>
+                      <button>✏️</button>
+                      <button>🎬</button>
+                    </td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>
