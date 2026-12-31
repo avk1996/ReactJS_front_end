@@ -11,12 +11,10 @@ const Student = () => {
   const [students, setStudents] = useState([]);
 
   useEffect(() => {
-    // console.log(students);
     fetchStudents();
   }, []);
 
   const fetchStudents = async () => {
-    // console.log(requestStudentsINFO);
     try {
       const response = await fetch(requestStudentsINFO, {
         method: "GET",
@@ -24,7 +22,6 @@ const Student = () => {
       if (response.ok) {
         const studentText = await response.text();
         const data = studentText ? JSON.parse(studentText) : [];
-        // console.log(JSON.stringify(data));
         setStudents(data);
       } else {
         toast.error("Unable to fetch students");
