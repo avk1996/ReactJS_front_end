@@ -16,7 +16,7 @@ const Student = () => {
   }, []);
 
   const fetchStudents = async () => {
-    console.log(requestStudentsINFO);
+    // console.log(requestStudentsINFO);
     try {
       const response = await fetch(requestStudentsINFO, {
         method: "GET",
@@ -27,6 +27,7 @@ const Student = () => {
         // console.log(JSON.stringify(data));
         setStudents(data);
       } else {
+        toast.error("Unable to fetch students");
         toast.error("Unable to fetch students");
       }
     } catch (error) {
