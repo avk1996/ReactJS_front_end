@@ -13,8 +13,8 @@ const AddStudent = () => {
 
   const addStudent = async (e) => {
     e.preventDefault();
-    console.log(firstName, " ", lastName, " ", grade);
-    console.log(BACKEND_URL, " ", CONTEXT, " ", URI_PATH, " ", ADD_STUDENT);
+    // console.log(firstName, " ", lastName, " ", grade);
+    // console.log(BACKEND_URL, " ", CONTEXT, " ", URI_PATH, " ", ADD_STUDENT);
     const student = {
       firstName: firstName,
       lastName: lastName,
